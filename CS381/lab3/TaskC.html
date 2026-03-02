@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>flexbox</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+      
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #1e293b;
+            color: rgb(255, 255, 255);
+        }
+
+
+        .login-btn {
+            background-color: #0b4db8;
+            color: white;
+            cursor: pointer;
+            
+        }
+   
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .card {
+            flex: 1 1 250px; 
+            background-color: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    
+    <div class="navbar">
+        <div class="logo">
+            <h1>Logo</h1>
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div>
+            <button class="login-btn">Login</button>
+        </div>
+    </div>
+   
+    <div class="card-container">
+        <div class="card">
+            <h3>Card 1</h3>
+            
+        </div>
+
+        <div class="card">
+            <h3>Card 2</h3>
+        </div>
+
+        <div class="card">
+            <h3>Card 3</h3>
+        </div>
+
+        <div class="card">
+            <h3>Card 4</h3>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Task 8</title>
+
+    <style>
+        .btn1{
+            background-color: rgb(35, 172, 99);
+            cursor: pointer;
+        }
+        .btn2{
+            background-color: rgb(236, 8, 27);
+            cursor: pointer;
+        }
+       
+    </style>
+</head>
+<body>
+    
+    <div id="content" class="selected"></div>
+    <div id="start" ><input type="text"/> <button class="btn1" id="plus"><b>+</b></button></div>
+    
+    
+</body>
+</html>
+
+<script>
+       $(document).ready(function(){
+        $("#plus").click(function(){
+            $("#start").append(`<div class="minus"> <input type= "text"/> <button class="btn2"><b>-</b></button> </div>`)
+        });
+       });
+
+       $(document).on(`click` , `.btn2` , function(){
+        $(".minus").last().remove();
+       }); 
+
+</script>

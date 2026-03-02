@@ -1,0 +1,21 @@
+h1{
+    font-size: 3em;
+}
+.card{
+    padding:
+    margin-top:
+    margin-bottom:
+    border:
+}
+
+.card:first-child{
+    color: red;
+}
+
+#main-header{
+
+    background-color: aqua;
+}
+[data-highlight="true"] {
+color: blue;
+}

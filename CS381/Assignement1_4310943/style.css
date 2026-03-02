@@ -1,0 +1,217 @@
+
+:root {
+    --primary-blue: #1a252f;    
+    --accent-yellow: #f1c40f;   
+    --text-white: #ffffff;
+    --text-dark: #333333;
+    --bg-light: #f4f6f7;        
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a:focus, button:focus {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 2px;
+}
+
+header {
+    background-color: var(--primary-blue);
+    border-bottom: 3px solid var(--accent-yellow);
+    padding: 1rem;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-end;  
+    gap: 1rem;
+}
+
+.nav-list a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-list a:hover, 
+.nav-list a[aria-current="page"] {
+    color: var(--primary-blue);
+    background-color: var(--accent-yellow);
+}
+
+main {
+    flex: 1; 
+    width: 100%;
+}
+
+.container {
+    padding: 2rem 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.content-section {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.hero-split {
+    display: grid;
+    grid-template-columns: 1fr; 
+    min-height: calc(100vh - 140px);
+}
+
+.identity-card {
+    background-color: var(--primary-blue);
+    color: var(--text-white);
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.student-name {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.details-group {
+    background: rgba(255,255,255,0.1);
+    padding: 5rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+.detail-item {
+    font-size: 1.3rem; 
+    margin: 0.8rem 0;  
+}
+
+.label {
+    color: var(--accent-yellow);
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.intro-content {
+    background-color: var(--bg-light);
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+blockquote {
+    font-size: 1.5rem;
+    font-style: italic;
+    border-left: 5px solid var(--accent-yellow);
+    padding-left: 1.5rem;
+    color: var(--primary-blue);
+}
+
+cite {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #7f8c8d;
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1.5rem;
+}
+
+.hobby-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-top: 4px solid var(--accent-yellow);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-5px);
+}
+
+.contact-info {
+    margin-top: 1.5rem;
+}
+
+.contact-info a {
+    color: var(--primary-blue);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent-yellow);
+}
+
+.contact-info a:hover {
+    background-color: var(--accent-yellow);
+}
+
+footer {
+    background-color: var(--primary-blue);
+    color: #bdc3c7;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+    .nav-list {
+        flex-direction: row;
+        justify-content: center; 
+    }
+
+    .hero-split {
+        grid-template-columns: 35% 1fr; 
+    }
+
+    .identity-card {
+        align-items: flex-start; 
+        text-align: left;
+        padding-left: 3rem;
+    }
+
+    .details-group {
+        margin-left: 0; 
+    }
+
+    .hobbies-grid {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}

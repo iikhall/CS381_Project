@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <h1>Hello World</h1>
+      <div>
+        <button onclick="action()">Click Me</button>
+      </div>
+      <p id="result"></p>
+</body>
+</html>
+
+
+<script>
+    function action(){
+        a = new Person("Khaled");
+        document.getElementById("result").innerHTML = a.introduce();
+    }
+
+    class Person{
+        constructor(name){
+            this.name = name;
+            if (age<0)
+            this.age = 0;
+        else this.age = age;
+
+        }
+        greet(){
+            return "Hello how you doing?" + this.name; + this.age;
+        }
+    } 
+    
+    //child class
+    class Student extends Person {
+                constructor (name,age,subject){
+           super(name,age)
+           this.subject=subject;     
+       }
+    }
+    
+    greet(){
+        let str = super.greet() = this.subject; 
+    }
+
+
+</script>
