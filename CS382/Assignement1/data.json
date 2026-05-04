@@ -1,6 +1,0 @@
-[
-  { "id": 1, "name": "Amro Alghamdi", "course": "Web Application Development", "attendance": 90 },
-  { "id": 2, "name": "Khalid Alhayani", "course": "Information and Computer Security", "attendance": 75 },
-  { "id": 3, "name": "Mohammad Rafiq", "course": "Web Application Development", "attendance": 100 },
-  { "id": 4, "name": "Adel Shalabi", "course": "Artificial Intelligence", "attendance": 60 }
-]
