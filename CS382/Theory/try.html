@@ -1,0 +1,318 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Account</title>
+</head>
+<body>
+
+
+    <!-- <p id="try"></p>      -->
+
+    
+ <!-- ------- OBJECT LITERAL ------- -->
+    <!-- <script>
+
+let student = {
+    name: "Aisha",
+    id: 101,
+    marks: 90,
+    
+
+    Ispassed: function(){
+        if(this.marks>=50 ){
+            console.log( this.name + " " + "has passed" );
+         } else {
+             console.log( this.name + " " + "has failed" );
+       }
+    
+     }
+
+    }
+
+ 
+student.department = "Computer Science";
+ 
+student.displayInfo = function() {
+    console.log("Name: " + this.name);
+    console.log("ID: " + this.id);
+    console.log("Marks: " + this.marks);
+    console.log("Department: " + this.department);
+};
+ 
+student.displayInfo();  
+student.Ispassed();  
+     </script>  -->
+
+
+
+<!-- //  OBJECT CONSTRUCTOR  -->
+ <!-- <script>
+
+function Student(name, id, marks) {
+    this.name = name;
+    this.id = id;
+    this.marks = marks;
+    this.checkResult = function() {
+        if (this.marks >= 50) {
+            console.log(this.name + " passed.");
+        } else {
+            console.log(this.name + " failed.");
+        }
+
+        
+    };
+  
+}
+ 
+let s1 = new Student("Aisha", 101, 85);
+let s2 = new Student("Omar", 102, 45);
+let s3 = new Student("Sara", 103, 70);
+ 
+s1.displayInfo();
+s2.displayInfo();
+s3.displayInfo();
+s1.checkResult();
+s2.checkResult();
+s3.checkResult();
+
+</script>  -->
+
+
+
+
+ <!-- Prototype  -->
+<!-- <script>
+    function Student(name, id, marks) {
+    this.name = name;
+    this.id = id;
+    this.marks = marks;
+
+
+    this.checkResult = function() {
+        if (this.marks >= 50) {
+            console.log(this.name + " passed.");
+        } else {
+            console.log(this.name + " failed.");
+        }
+    };
+}
+ 
+Student.prototype.grade = function() {
+    if (this.marks >= 60) {
+        console.log(this.name + " Has Passed")
+    } else {
+        console.log(this.name + " Has Failed")
+    }
+  
+};
+ 
+let s1 = new Student("Aisha", 101, 85);
+let s2 = new Student("Omar", 102, 45);
+let s3 = new Student("Sara", 103, 70);
+ 
+s1.grade();
+s2.grade();
+s3.grade();
+</script> -->
+
+
+<!-- prototype chain -->
+
+<script>
+    let person = {
+    type: "Human"
+};
+
+    let teacher = Object.create(person);
+teacher.subject = "Mathematics";
+ 
+console.log(teacher.type);
+console.log(Object.getPrototypeOf(teacher) === person);
+console.log(teacher.__proto__ === person);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body>
+        <p id="para1">Paragraph with ID</p>
+        <p class="highlight"> Paragraph with class</p>
+        <p class="highlight"> Paragraph with ghjgfnjfvfpbfj</p>
+        <p>Another paragraph</p>
+          <input type="text" placeholder="Type here">
+    <input type="password" placeholder="Password">
+
+ <h1>Task 3:</h1>
+
+    <p id="para">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias iusto eius veniam, voluptas saepe iste soluta placeat quaerat. Praesentium aliquid commodi laborum totam incidunt eos consectetur enim id harum ratione? lo</p>
+    <button id="hideBtn">Hide paragraph</button>
+    <button id="showPara">Show paragraph</button>
+
+    <br><br>
+ <button id="toggleImg">Toggle image</button>
+ <br><br>
+    <img id="myImg" src="https://www.shutterstock.com/image-photo/sun-sets-behind-mountain-ranges-600nw-2479236003.jpg" width="200">
+   
+
+    <div id="hoverDiv">Hover over the yellow image</div>
+    <p id="hoverMsg"></p>
+
+    <input type="text" id="liveInput" placeholder="text">
+    <span id="liveText"></span>
+
+    <hr>
+    <hr>
+
+    <h1>Task 4:</h1>
+
+    <button id="fadeOutImg">Fade out </button>
+    <button id="fadeInImg">Fade in </button>
+    <br><br>
+        <img id="myImg2" src="https://thumbs.dreamstime.com/b/beautiful-rain-forest-ang-ka-nature-trail-doi-inthanon-national-park-thailand-36703721.jpg" width="200"  margin-top:10px; >
+<br><br>
+    
+    <button id="slideDownMenu">Open Menu</button>
+    <button id="slideUpMenu">Close Menu</button>
+
+    <div id="menu">
+        <p> Option1</p>
+        <p> Option2</p>
+    </div>
+
+    <br><br>
+    <button id="move">Move Box</button>
+    <div id="box"></div>
+
+    <hr>
+    <hr>
+
+    <h1>Task 5:</h1>
+
+    <button id="getText">Alert paragraph</button>
+    <br></br>
+    <hr>
+
+    <div id="changeDiv">Click on "Change HTML" button below to change</div>
+    <br>
+    <button id="changeHtml">Change HTML</button>
+    <br><br>
+    <hr>
+
+    <input type="text" id="getVal" placeholder="Enter text">
+    <button id="showVal">Show text</button>
+    <p id="displayVal"></p>
+    <br>
+    <hr>
+        <button id="changeSource">Change Image Source</button>
+   <br><br>
+    <img id="changeImg" src="https://thumbs.dreamstime.com/b/beautiful-scarlet-macaw-parrot-flight-against-black-background-vibrant-colors-orange-red-blue-feathers-exotic-bird-motion-351079250.jpg" width="200">
+
+</body>
+</html>
+
+
+
+
+
+
+<script>
+          
+          $(document).ready(function(){
+
+
+            $("#para1").css("color" , "blue");  //ID SELECTOR WITH HASHTAG (#)
+            $(".highlight").css("background-color", "yellow");  // CLASS SELECTOR WITH DOT (.)
+            $("p").css("font-size", "20px",);  // ELEMENT SELECTOR WITH IT'S OWN ELEMENT 
+            $("input[type='text']").css("border", "2px solid red");
+
+
+
+             $("#hideBtn").click(function(){
+        $("#para").hide();
+    });
+
+    $("#toggleImg").click(function(){
+        $("#myImg").toggle();
+    });
+
+    $("#hoverDiv").mouseenter(function(){
+        $("#hoverMsg").text("Mouse enter");
+    });
+
+    $("#hoverDiv").mouseleave(function(){
+        $("#hoverMsg").text("Mouse leave");
+    });
+
+    $("#liveInput").keyup(function(){
+        $("#liveText").text($(this).val());
+    });
+
+
+    $("#showPara").click(function(){
+        $("#para").show();
+    });
+
+    $("#fadeOutImg").click(function(){
+        $("#myImg2").fadeOut();
+    });
+
+    $("#fadeInImg").click(function(){
+        $("#myImg2").fadeIn();
+    });
+
+    $("#slideDownMenu").click(function(){
+        $("#menu").slideDown();
+    });
+
+    $("#slideUpMenu").click(function(){
+        $("#menu").slideUp();
+    });
+
+    $("#move").click(function(){
+        $("#box").animate({left:"200px"});
+    });
+    
+    $("#getText").click(function(){
+        alert($("#para").text());
+    });
+
+    $("#changeHtml").click(function(){
+        $("#changeDiv").html("HTML IS CHANGED");
+    });
+
+    $("#showVal").click(function(){
+        var value = $("#getVal").val();
+        $("#displayVal").text(value);
+    });
+
+    $("#changeSource").click(function(){
+        $("#changeImg").attr("src","https://media.istockphoto.com/id/174294635/photo/harlequin-macaw.jpg?s=612x612&w=0&k=20&c=qd3hEn0jIUNq6y0LLDpwMy088d-qOjzMkvU3t3B5RLM=");
+    });
+          });
+
+</script>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <title>Document</title>
+
+  </head>
+<body>
+        <p id="uniqueText1">First unique string</p>
+        <p class="focus-text"> Text using a class</p>
+        <p class="focus-text"> Secondary text block here</p>
+        <p>Just some plain text</p>
+          <input type="text" placeholder="Input details">
+    <input type="password" placeholder="Secret code">
+
+ <h1>Section 3 Exercise:</h1>
+
+    <p id="longText">This is a completely new placeholder text replacing the original dummy text. It serves the exact same purpose but has different words so it meets the requirement.</p>
+    <button id="btnConceal">Conceal Text</button>
+    <button id="btnReveal">Reveal Text</button>
+
+    <br><br>
+ <button id="btnSwitchPic">Switch Picture</button>
+ <br><br>
+    <img id="picOne" src="https://www.shutterstock.com/image-photo/sun-sets-behind-mountain-ranges-600nw-2479236003.jpg" width="200">
+   
+
+    <div id="mouseArea">Place your cursor here</div>
+    <p id="mouseFeedback"></p>
+
+    <input type="text" id="typingField" placeholder="write something">
+    <span id="typingOutput"></span>
+
+    <hr>
+    <hr>
+
+    <h1>Section 4 Exercise:</h1>
+
+    <button id="btnVanish">Make Invisible </button>
+    <button id="btnAppear">Make Visible </button>
+    <br><br>
+        <img id="picTwo" src="https://thumbs.dreamstime.com/b/beautiful-rain-forest-ang-ka-nature-trail-doi-inthanon-national-park-thailand-36703721.jpg" width="200"  margin-top:10px; >
+<br><br>
+    
+    <button id="btnExpandNav">Expand Options</button>
+    <button id="btnCollapseNav">Collapse Options</button>
+
+    <div id="navContainer">
+        <p> Selection A</p>
+        <p> Selection B</p>
+    </div>
+
+    <br><br>
+    <button id="btnShift">Shift Element</button>
+    <div id="squareObj"></div>
+
+    <hr>
+    <hr>
+
+    <h1>Section 5 Exercise:</h1>
+
+    <button id="btnPopupText">Pop-up Message</button>
+    <br></br>
+    <hr>
+
+    <div id="modifyContainer">Press the button below to modify this content</div>
+    <br>
+    <button id="btnUpdateMarkup">Update Markup</button>
+    <br><br>
+    <hr>
+
+    <input type="text" id="captureData" placeholder="Insert words">
+    <button id="btnDisplayData">Reveal Input</button>
+    <p id="outputData"></p>
+    <br>
+    <hr>
+        <button id="btnSwapPic">Swap Photo Link</button>
+   <br><br>
+    <img id="picThree" src="https://thumbs.dreamstime.com/b/beautiful-scarlet-macaw-parrot-flight-against-black-background-vibrant-colors-orange-red-blue-feathers-exotic-bird-motion-351079250.jpg" width="200">
+
+</body>
+</html>
+<script>
+ $(document).ready(function(){
+    $("#uniqueText1").css("color", "blue");
+    $(".focus-text").css("background-color", "yellow");
+    $("p").css("font-size", "19px");
+    $("input[type='text']").css("border", "1px solid red");
+
+    $("#btnConceal").click(function(){
+        $("#longText").hide();
+    })
+    $("#btnReveal").click(function(){
+        $("#longText").show();
+    })
+
+    $("#btnSwitchPic").click(function(){
+        $("#picOne").toggle();
+    })
+
+    $("#mouseArea").mouseenter(function(){
+        $("#mouseFeedback").text("mouse inside");
+        
+    })
+    $("#mouseArea").mouseleave(function(){
+        $("#mouseFeedback").text("mouse outside");
+    })
+     $("#typingField").keyup(function(){
+        $("#typingOutput").text($(this).val());
+
+     })
+    
+    
+
+   })
+</script>

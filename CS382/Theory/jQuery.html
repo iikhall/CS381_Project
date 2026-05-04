@@ -107,83 +107,32 @@
 </body>
 </html>
 
-
-
 <script>
-          
-          $(document).ready(function(){
+    $(documnet).ready(function(){
+        $("#para1").css("color", "blue");
+        $(".highlight").css("background-color", "yellow");
+        $("p").css("font-size" , "18px");
+        $("input[type='text']").css("border", "red");
+
+        $("#hidebtn").click(function(){
+            $("#para").hide();
+        })
+        $("#showpara").click((function(){
+            $("#para").show();
+        }))
+
+        $("#toggleImg").click(function(){
+            $("#myImg").toggle();
+        })
+        $("#hoverDiv").mouseenter(function(){
+        $("#hoverMsg").text("Mouse inside");
+        })
+        $   ("#hoverDiv").mouseleave(function(){
+            $("#hoverMsg").text("Mouse outside");
+        })
+        
 
 
-            $("#para1").css("background-color" , "blue");  //ID SELECTOR WITH HASHTAG (#)
-            $(".highlight").css("background-color", "yellow");  // CLASS SELECTOR WITH DOT (.)
-            $("p").css("font-size", "20px",);  // ELEMENT SELECTOR WITH IT'S OWN ELEMENT 
-            $("input[type='text']").css("border", "2px solid red");
-
-
-
-             $("#hideBtn").click(function(){
-        $("#para").hide();
-    });
-
-    $("#toggleImg").click(function(){
-        $("#myImg").toggle();
-    });
-
-    $("#hoverDiv").mouseenter(function(){
-        $("#hoverMsg").text("Mouse enter");
-    });
-
-    $("#hoverDiv").mouseleave(function(){
-        $("#hoverMsg").text("Mouse leave");
-    });
-
-    $("#liveInput").keyup(function(){
-        $("#liveText").text($(this).val());
-    });
-
-
-    $("#showPara").click(function(){
-        $("#para").show();
-    });
-
-    $("#fadeOutImg").click(function(){
-        $("#myImg2").fadeOut();
-    });
-
-    $("#fadeInImg").click(function(){
-        $("#myImg2").fadeIn();
-    });
-
-    $("#slideDownMenu").click(function(){
-        $("#menu").slideDown();
-    });
-
-    $("#slideUpMenu").click(function(){
-        $("#menu").slideUp();
-    });
-
-    $("#move").click(function(){
-        $("#box").animate({left:"200px"});
-    });
-    
-
-
-    $("#getText").click(function(){
-        alert($("#para").text());
-    });
-
-    $("#changeHtml").click(function(){
-        $("#changeDiv").html("HTML IS CHANGED");
-    });
-
-    $("#showVal").click(function(){
-        var value = $("#getVal").val();
-        $("#displayVal").text(value);
-    });
-
-    $("#changeSource").click(function(){
-        $("#changeImg").attr("src","https://media.istockphoto.com/id/174294635/photo/harlequin-macaw.jpg?s=612x612&w=0&k=20&c=qd3hEn0jIUNq6y0LLDpwMy088d-qOjzMkvU3t3B5RLM=");
-    });
-          });
-
+    })
 </script>
+

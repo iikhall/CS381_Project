@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab Registration</title>
+</head>
+<body style="background-color:#e57373;">
+
+<h1>CS 382<br>Registration for Lab hours</h1>
+
+<ul>
+    <li>Please enter all information and select your lab session</li>
+    <li>Enter a correct Student id</li>
+    <li>Please check the number of available seats before submitting</li>
+    <li>Register only to one slot.</li>
+</ul>
+
+<h3>Personal Information</h3>
+
+<form action="collect.php" method="POST">
+
+    Student_Id:
+    <input type="text" name="student_id"><br><br>
+
+    Full Name:
+    <input type="text" name="name"><br><br>
+
+    E-mail Add:
+    <input type="email" name="email"><br><br>
+
+    Time Slot:
+    <select name="time">
+        <option value="">Time</option>
+        <option value="8">8 AM</option>
+        <option value="10">10 AM</option>
+        <option value="13">1 PM</option>
+        <option value="15">3 PM</option>
+    </select>
+
+    <select name="day">
+        <option value="">Day</option>
+        <option value="Sunday">Sunday</option>
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+    </select>
+
+    <input type="submit" value="Register">
+    <input type="reset" value="Clear">
+
+</form>
+
+</body>
+</html>

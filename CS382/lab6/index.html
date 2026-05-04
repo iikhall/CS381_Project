@@ -1,0 +1,135 @@
+<?php include_once 'dbconfig.php'; ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Insert Data - CS382 Lab 06</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }
+        h2   { color: #333; }
+        table { background: #fff; padding: 20px; border-radius: 8px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        th   { text-align: right; padding-right: 15px; color: #555; }
+        .form-control { width: 280px; padding: 6px 10px; border: 1px solid #ccc;
+                        border-radius: 4px; font-size: 14px; }
+        .btn-primary  { background: #007bff; color: #fff; border: none;
+                        padding: 8px 24px; border-radius: 4px; cursor: pointer;
+                        font-size: 14px; }
+        .btn-primary:hover { background: #0056b3; }
+        .msg-success  { color: green;  font-weight: bold; margin-bottom: 15px; }
+        .msg-error    { color: red;    font-weight: bold; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<?php
+
+/* ─────────────────────────────────────────────
+   Insert class – extends Dbh to reuse connect()
+───────────────────────────────────────────── */
+class Insert extends Dbh {
+
+    public function insert($name, $email, $contact, $gender, $education, $address) {
+
+        $conn = $this->connect();   // get connection from parent class
+
+        $sql = "INSERT INTO insertdata (name, email, contactno, gender, education, addrss)
+                VALUES ('$name', '$email', '$contact', '$gender', '$education', '$address')";
+
+        if (mysqli_query($conn, $sql)) {
+            echo "<p class='msg-success'>✔ New Records are inserted successfully!</p>";
+        } else {
+            echo "<p class='msg-error'>❌ Error: " . mysqli_error($conn) . "</p>";
+        }
+
+        mysqli_close($conn);
+    }
+}
+
+/* ─────────────────────────────────────────────
+   Handle form submission
+───────────────────────────────────────────── */
+if (isset($_POST['submit'])) {
+
+    $name      = $_POST['fname'];
+    $email     = $_POST['email'];
+    $contact   = $_POST['contact'];
+    $gender    = $_POST['gender'];
+    $education = $_POST['education'];
+    $address   = $_POST['address'];
+
+    $obj = new Insert();
+    $obj->insert($name, $email, $contact, $gender, $education, $address);
+}
+
+?>
+
+<!-- ─── HTML Form ─── -->
+<form name="insert" action="" method="post">
+    <table width="100%" border="0">
+
+        <tr>
+            <th width="26%" height="60" scope="row">Full Name :</th>
+            <td width="74%">
+                <input type="text" name="fname" value="" class="form-control" required />
+            </td>
+        </tr>
+
+        <tr>
+            <th height="60" scope="row">Email :</th>
+            <td>
+                <input type="email" name="email" value="" class="form-control" required />
+            </td>
+        </tr>
+
+        <tr>
+            <th height="60" scope="row">Contact no. :</th>
+            <td>
+                <input type="text" name="contact" maxlength="10" value=""
+                       class="form-control" required />
+            </td>
+        </tr>
+
+        <tr>
+            <th height="60" scope="row">Gender :</th>
+            <td>
+                <input type="radio" name="gender" value="Male"   required /> Male &nbsp;
+                <input type="radio" name="gender" value="Female" required /> Female
+            </td>
+        </tr>
+
+        <tr>
+            <th height="60" scope="row">Education :</th>
+            <td>
+                <select name="education" class="form-control">
+                    <option value="">Select</option>
+                    <option value="10th">10th</option>
+                    <option value="12th">12th</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="Post Graduate">Post Graduate</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <th height="60" scope="row">Address :</th>
+            <td>
+                <textarea name="address" class="form-control"></textarea>
+            </td>
+        </tr>
+
+        <tr>
+            <th height="60" scope="row">&nbsp;</th>
+            <td>
+                <input type="submit" value="Submit" name="submit" class="btn-primary" />
+            </td>
+        </tr>
+
+    </table>
+</form>
+
+</body>
+</html>

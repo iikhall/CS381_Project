@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOM Modification</title>
+
+<style>
+#box {
+    padding: 20px;
+    background: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.active {
+    border: 3px solid green;
+}
+
+.hidden {
+    display: none;
+}
+
+.open {
+    background: orange;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Element to modify -->
+<div id="box">Original Text</div>
+
+<!-- Button to trigger changes -->
+<button onclick="modifyElement()">Modify Element</button>
+
+<script>
+function modifyElement() {
+
+    const el = document.querySelector('#box');
+
+    el.textContent = 'New text';  
+
+    el.setAttribute('class', 'active');
+    el.id = 'newId';
+
+ 
+    el.style.color = 'blue';
+    el.style.backgroundColor = '#f00';
+
+    el.classList.add('active');
+    el.classList.remove('hidden');
+    el.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

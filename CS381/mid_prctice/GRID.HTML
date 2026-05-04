@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grid Task</title>
+
+
+
+
+<style>
+.container {
+    display: grid;  
+    grid-template-columns: repeat(3,1fr);
+    gap: 0.5rem;
+}
+
+
+.wide { grid-column: span 2; }
+.tall { grid-row: span 2; }
+
+
+.box {
+    background: #9333ea;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    
+}
+
+
+</style>
+</head>
+<body>
+
+<h2>Grid Basics</h2>
+<div class="container">
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+    <div class="box">5</div>
+    <div class="box">6</div>
+</div>
+
+<h2>Grid: Spanning Cells</h2>
+<div class="container">
+    <div class="box wide">Header (span 2)</div>
+    <div class="box">Nav</div>
+    <div class="box wide">Main Content</div>
+    <div class="box">Side</div>
+    
+  <select>
+    <option> saudi</option> 
+    <option>9</option>
+  </select>    
+
+
+  <script>
+    typeof 4; 
+  </script>
+</div>
+</body>
+</html>

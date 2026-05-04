@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Variables</title>
+</head>
+<body>
+
+<div id="output"></div>
+
+<script>
+const studentName = "Ahmed";
+let age = 20;
+const gpa = 3.75;
+let isEnrolled = true;
+let courses = ["CS381", "CS201"];
+const student = {
+    id: 12345,
+    name: "Ahmed",
+    major: "Computer Science"
+};
+
+console.log("Name:", studentName, "Type:", typeof studentName);
+console.log("Age:", age, "Type:", typeof age);
+console.log("GPA:", gpa, "Type:", typeof gpa);
+console.log("Enrolled:", isEnrolled, "Type:", typeof isEnrolled);
+console.log("Courses:", courses, "Type:", typeof courses);
+console.log("Student:", student, "Type:", typeof student);
+
+document.getElementById('output').innerHTML = `
+<p>Student: ${studentName} (${typeof studentName})</p>
+<p>Age: ${age} (${typeof age})</p>
+<p>GPA: ${gpa} (${typeof gpa})</p>
+<p>Enrolled: ${isEnrolled} (${typeof isEnrolled})</p>
+<p>Courses: ${courses} (${typeof courses})</p>
+<p>Student Object: ${JSON.stringify(student)} (${typeof student})</p>
+`;
+</script>
+
+</body>
+</html>

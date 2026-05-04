@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOM Selectors Example</title>
+<script src="script.js"></script>
+
+<style>
+#header {
+    background: #1e293b;
+    color: white;
+    padding: 1rem;
+}
+
+.item {
+    padding: 10px;
+    margin: 5px;
+    background: #e2e8f0;
+}
+
+.primary {
+    background: #7c3aed;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Header -->
+<div id="header">Header Section</div>
+
+<!-- Items -->
+<div class="item">Item 1</div>
+<div class="item">Item 2</div>
+<div class="item">Item 3</div>
+
+<!-- Button -->
+<button class="primary">Click Me</button>
+
+<script>
+// =============================
+// 1. By ID (returns one element)
+// =============================
+const headerById = document.getElementById('header');
+headerById.style.background = "yellow";
+
+
+// ======================================
+// 2. By Class (returns HTMLCollection)
+// ======================================
+const itemsByClass = document.getElementsByClassName('item');
+
+// Loop through items
+for (let i = 0; i < itemsByClass.length; i++) {
+    itemsByClass[i].style.color = "blue";
+}
+
+
+// ======================================
+// 3. querySelector (FIRST match only)
+// ======================================
+const headerQuery = document.querySelector('#header');
+headerQuery.style.border = "3px solid yellow";
+
+
+// ======================================
+// 4. querySelectorAll (ALL matches)
+// ======================================
+const itemsQuery = document.querySelectorAll('.item');
+
+itemsQuery.forEach(item => {
+    item.style.fontWeight = "bold";
+});
+
+
+// ======================================
+// 5. Specific selector (button.primary)
+// ======================================
+const btn = document.querySelector('button.primary');
+
+btn.addEventListener('click', () => {
+    alert("Button Clicked!");
+});
+</script>
+
+</body>
+</html>
