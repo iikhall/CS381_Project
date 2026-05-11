@@ -129,19 +129,19 @@ $staffObj   = $selStaff ? getStaffById($pdo, $selStaff) : null;
 
     <!-- Wizard steps -->
     <div class="wizard">
-        <div class="wizard-step <?= !$selStaff ? 'active' : 'done' ?>">
-            <div class="wizard-dot"><i class="fa fa-<?= $selStaff ? 'check' : 'user' ?>"></i></div>
+        <div class="wizard-step active" id="wiz-1">
+            <div class="wizard-dot"><i class="fa fa-user"></i></div>
             <span>Select Staff</span>
         </div>
-        <div class="wizard-step <?= ($selStaff && !$selDate) ? 'active' : ($selDate ? 'done' : '') ?>">
-            <div class="wizard-dot"><i class="fa fa-<?= $selDate ? 'check' : 'calendar' ?>"></i></div>
+        <div class="wizard-step" id="wiz-2">
+            <div class="wizard-dot"><i class="fa fa-calendar"></i></div>
             <span>Choose Date</span>
         </div>
-        <div class="wizard-step <?= ($selDate && $preSlots) ? 'active' : '' ?>">
+        <div class="wizard-step" id="wiz-3">
             <div class="wizard-dot"><i class="fa fa-clock"></i></div>
             <span>Pick Slot</span>
         </div>
-        <div class="wizard-step">
+        <div class="wizard-step" id="wiz-4">
             <div class="wizard-dot"><i class="fa fa-check-double"></i></div>
             <span>Confirm</span>
         </div>
@@ -218,86 +218,48 @@ $staffObj   = $selStaff ? getStaffById($pdo, $selStaff) : null;
         </div>
     </div>
 
-    <!-- ══ STEP 3 & 4: Slot selection + confirm (POST form) ══ -->
-    <?php if ($selStaff): ?>
-        <div class="card">
-            <div class="card-header">
-                <h3><i class="fa fa-clock"></i>
-                    Available Slots
-                    <?php if ($selDate): ?>
-                        &mdash; <?= formatDate($selDate) ?>
-                    <?php endif; ?>
-                </h3>
-            </div>
-            <div class="card-body">
-
-                <?php if ($staffObj): ?>
-                    <div class="info-box">
-                        <i class="fa fa-user-circle"></i>
-                        <div>
-                            <strong><?= htmlspecialchars($staffObj['name']) ?></strong>
-                            &nbsp;&middot;&nbsp; <?= htmlspecialchars($staffObj['department']) ?>
-                            &nbsp;&middot;&nbsp; <span class="badge badge-secondary"><?= ucfirst($staffObj['role']) ?></span>
-                        </div>
-                    </div>
-                <?php endif; ?>
-
-                <form method="POST" action="booking.php" id="bookingForm">
-                    <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
-
-                    <!-- Slot area (JS populates; PHP pre-populates if date set) -->
-                    <div id="slotSection">
-                        <?php if (!$selDate): ?>
-                            <div class="info-box">
-                                <i class="fa fa-info-circle"></i>
-                                <span>Select a date above to see available time slots, or change the date to update slots dynamically.</span>
-                            </div>
-                        <?php elseif ($preSlots): ?>
-                            <div class="slot-grid">
-                                <?php foreach ($preSlots as $s): ?>
-                                    <label class="slot-option" data-slot="<?= $s['id'] ?>">
-                                        <input type="radio" name="slot_id" value="<?= $s['id'] ?>">
-                                        <div class="slot-time"><?= formatTime($s['slot_time']) ?></div>
-                                        <div class="slot-status"><i class="fa fa-check-circle"></i> Available</div>
-                                    </label>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php else: ?>
-                            <div class="empty-state">
-                                <i class="fa fa-calendar-times"></i>
-                                <h4>No Available Slots</h4>
-                                <p>No open slots on this date. Try a different date.</p>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-
-                    <div class="form-error" id="slotError" style="display:none;margin-top:.75rem;">
-                        <i class="fa fa-exclamation-circle"></i> Please select a time slot before confirming.
-                    </div>
-
-                    <div class="form-group" style="margin-top:1.5rem;">
-                        <label class="form-label" for="notes">
-                            <i class="fa fa-comment-alt"></i> Notes (Optional)
-                        </label>
-                        <textarea id="notes" name="notes" class="form-control"
-                                  placeholder="Briefly describe the purpose of your appointment..."
-                                  rows="3" maxlength="500"></textarea>
-                        <div class="form-hint">Helps the staff prepare for your meeting. Max 500 characters.</div>
-                    </div>
-
-                    <div style="display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.5rem;">
-                        <a href="booking.php" class="btn btn-secondary">
-                            <i class="fa fa-arrow-left"></i> Start Over
-                        </a>
-                        <button type="button" class="btn btn-primary"
-                                onclick="ModalModule.show('Confirm this appointment booking? It will be submitted for admin approval.', () => document.getElementById('bookingForm').submit())">
-                            <i class="fa fa-calendar-check"></i> Confirm Booking
-                        </button>
-                    </div>
-                </form>
-            </div>
+    <!-- ══ STEP 3 & 4: Slot selection + confirm (always in DOM, shown by JS) ══ -->
+    <div class="card" id="bookingCard" style="display:none;">
+        <div class="card-header">
+            <h3><i class="fa fa-clock"></i> Available Slots</h3>
         </div>
-    <?php endif; ?>
+        <div class="card-body">
+            <form method="POST" action="booking.php" id="bookingForm">
+                <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+
+                <div id="slotSection">
+                    <div class="info-box">
+                        <i class="fa fa-info-circle"></i>
+                        <span>Select a date above to see available time slots.</span>
+                    </div>
+                </div>
+
+                <div class="form-error" id="slotError" style="display:none;margin-top:.75rem;">
+                    <i class="fa fa-exclamation-circle"></i> Please select a time slot before confirming.
+                </div>
+
+                <div class="form-group" style="margin-top:1.5rem;">
+                    <label class="form-label" for="notes">
+                        <i class="fa fa-comment-alt"></i> Notes (Optional)
+                    </label>
+                    <textarea id="notes" name="notes" class="form-control"
+                              placeholder="Briefly describe the purpose of your appointment..."
+                              rows="3" maxlength="500"></textarea>
+                    <div class="form-hint">Helps the staff prepare for your meeting. Max 500 characters.</div>
+                </div>
+
+                <div style="display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.5rem;">
+                    <a href="booking.php" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Start Over
+                    </a>
+                    <button type="button" class="btn btn-primary"
+                            onclick="ModalModule.show('Confirm this appointment booking? It will be submitted for admin approval.', () => document.getElementById('bookingForm').submit())">
+                        <i class="fa fa-calendar-check"></i> Confirm Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
 </div>
 </div>

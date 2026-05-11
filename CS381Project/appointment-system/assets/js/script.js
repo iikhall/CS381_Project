@@ -390,8 +390,9 @@ const ModalModule = {
         if (!this.overlay) return;
 
         document.getElementById('modalConfirmBtn')?.addEventListener('click', () => {
+            const cb = this.confirmCallback; // save before close() nulls it
             this.close();
-            if (this.confirmCallback) this.confirmCallback();
+            if (cb) cb();
         });
 
         document.getElementById('modalCancelBtn')?.addEventListener('click', () => this.close());
@@ -463,16 +464,24 @@ const TabModule = {
 const BookingModule = {
     init() {
         const staffSelect = document.getElementById('staff_id');
-        const dateGroup   = document.getElementById('dateGroup');
-        const dateSection = document.getElementById('dateSection');
-        const slotSection = document.getElementById('slotSection');
         if (!staffSelect) return;
-
-        // Staff change → load available dates
         staffSelect.addEventListener('change', () => BookingModule.loadDates());
-
-        // Wire any PHP-pre-rendered date buttons (on page load with GET params)
         BookingModule.wireDateButtons();
+    },
+
+    setWizardStep(step) {
+        for (let i = 1; i <= 4; i++) {
+            const el = document.getElementById('wiz-' + i);
+            if (!el) continue;
+            el.classList.remove('active', 'done');
+            if (i < step) {
+                el.classList.add('done');
+                const icon = el.querySelector('.wizard-dot i');
+                if (icon) icon.className = 'fa fa-check';
+            } else if (i === step) {
+                el.classList.add('active');
+            }
+        }
     },
 
     loadDates() {
@@ -480,17 +489,22 @@ const BookingModule = {
         const dateGroup   = document.getElementById('dateGroup');
         const dateSection = document.getElementById('dateSection');
         const slotSection = document.getElementById('slotSection');
-        const staffId     = staffSelect.value;
+        const bookingCard = document.getElementById('bookingCard');
+        const staffId     = staffSelect ? staffSelect.value : '';
 
         if (!staffId) {
-            if (dateGroup)   dateGroup.style.display = 'none';
-            if (slotSection) slotSection.innerHTML   = '';
+            if (dateGroup)   dateGroup.style.display   = 'none';
+            if (bookingCard) bookingCard.style.display = 'none';
+            if (slotSection) slotSection.innerHTML     = '';
+            BookingModule.setWizardStep(1);
             return;
         }
 
-        dateGroup.style.display  = '';
-        dateSection.innerHTML    = '<p class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading available dates...</p>';
-        if (slotSection) slotSection.innerHTML = '';
+        if (dateGroup)   dateGroup.style.display   = '';
+        if (bookingCard) bookingCard.style.display = 'none';
+        if (slotSection) slotSection.innerHTML     = '';
+        dateSection.innerHTML = '<p class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading available dates...</p>';
+        BookingModule.setWizardStep(2);
 
         fetch(`booking.php?api=dates&staff_id=${encodeURIComponent(staffId)}`)
             .then(r => r.json())
@@ -523,24 +537,27 @@ const BookingModule = {
         html += '</div>';
         dateSection.innerHTML = html;
         BookingModule.wireDateButtons();
-        if (selectedDate) BookingModule.loadSlots(document.getElementById('staff_id').value, selectedDate);
+        if (selectedDate) {
+            BookingModule.setWizardStep(3);
+            BookingModule.loadSlots(document.getElementById('staff_id').value, selectedDate);
+        }
     },
 
     wireDateButtons() {
         const dateSection = document.getElementById('dateSection');
-        const slotSection = document.getElementById('slotSection');
         if (!dateSection) return;
         dateSection.querySelectorAll('.date-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 dateSection.querySelectorAll('.date-option').forEach(b => b.classList.remove('selected'));
                 btn.classList.add('selected');
+                BookingModule.setWizardStep(3);
                 const staffId = document.getElementById('staff_id').value;
                 BookingModule.loadSlots(staffId, btn.dataset.date);
             });
         });
-        // If a date is already selected on page load (PHP pre-render), load its slots
         const preSelected = dateSection.querySelector('.date-option.selected');
-        if (preSelected && slotSection && !slotSection.querySelector('.slot-option')) {
+        if (preSelected) {
+            BookingModule.setWizardStep(3);
             const staffId = document.getElementById('staff_id').value;
             BookingModule.loadSlots(staffId, preSelected.dataset.date);
         }
@@ -548,7 +565,10 @@ const BookingModule = {
 
     loadSlots(staffId, date) {
         const slotSection = document.getElementById('slotSection');
+        const bookingCard = document.getElementById('bookingCard');
         if (!slotSection || !staffId || !date) return;
+
+        if (bookingCard) bookingCard.style.display = '';
         slotSection.innerHTML = '<p class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading available slots...</p>';
 
         fetch(`booking.php?api=slots&staff_id=${encodeURIComponent(staffId)}&date=${encodeURIComponent(date)}`)
@@ -575,6 +595,7 @@ const BookingModule = {
                         slotSection.querySelectorAll('.slot-option').forEach(o => o.classList.remove('selected'));
                         opt.classList.add('selected');
                         opt.querySelector('input').checked = true;
+                        BookingModule.setWizardStep(4);
                     });
                 });
             })
