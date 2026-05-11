@@ -49,6 +49,12 @@ function login(PDO $pdo, string $email, string $password): bool {
     $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user['password'])) {
+        // Upgrade hash if PHP's default algorithm or cost factor has changed
+        if (password_needs_rehash($user['password'], PASSWORD_DEFAULT)) {
+            $newHash = password_hash($password, PASSWORD_DEFAULT);
+            $upd = $pdo->prepare('UPDATE users SET password = ? WHERE id = ?');
+            $upd->execute([$newHash, $user['id']]);
+        }
         session_regenerate_id(true); // prevent session fixation
         $_SESSION['user_id']   = $user['id'];
         $_SESSION['user_name'] = $user['full_name'];

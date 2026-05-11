@@ -4,15 +4,6 @@ A fully-featured, responsive appointment scheduling system built with vanilla HT
 
 ---
 
-## Quick Setup (XAMPP / localhost)
-
-1. **Copy** the `appointment-system/` folder into `C:/xampp/htdocs/`
-2. **Start** Apache and MySQL in XAMPP Control Panel
-3. **Import** the SQL file:
-   - Open `http://localhost/phpmyadmin`
-   - Click **Import** → choose `sql/appointment_system.sql` → Go
-4. **Open** `http://localhost/appointment-system/` in your browser
-
 ### Default Login Credentials
 
 | Role    | Email                          | Password   |

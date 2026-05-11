@@ -129,6 +129,16 @@ function deleteService(PDO $pdo, int $id): bool {
 }
 
 // ── Time Slots ────────────────────────────────────────────────
+function getAvailableDates(PDO $pdo, int $staffId): array {
+    $stmt = $pdo->prepare(
+        'SELECT DISTINCT slot_date FROM time_slots
+         WHERE staff_id = ? AND availability_status = ? AND slot_date >= CURDATE()
+         ORDER BY slot_date ASC'
+    );
+    $stmt->execute([$staffId, 'available']);
+    return array_column($stmt->fetchAll(), 'slot_date');
+}
+
 function getAvailableSlots(PDO $pdo, ?int $staffId = null, ?string $date = null): array {
     $sql = "SELECT ts.*, s.name AS staff_name, s.department, s.role AS staff_role,
                    sv.service_name

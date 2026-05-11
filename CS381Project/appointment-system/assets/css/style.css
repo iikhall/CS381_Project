@@ -723,4 +723,56 @@ textarea.form-control { resize: vertical; min-height: 90px; }
     .filter-tabs  { flex-direction: column; border: none; }
     .filter-tab   { border: 1px solid #ccc; border-bottom: none; }
     .filter-tab:last-child { border-bottom: 1px solid #ccc; }
+    .date-grid    { gap: .5rem; }
+    .date-option  { min-width: 58px; padding: .6rem .5rem; }
+    .date-option .date-num { font-size: 1.2rem; }
+}
+
+/* ── Date picker buttons ─────────────────────────────────────── */
+.date-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .5rem;
+}
+.date-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    padding: .75rem 1rem;
+    min-width: 72px;
+    border: 2px solid #dde3ea;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .18s, background .18s, color .18s, transform .12s;
+    font-family: inherit;
+    color: #333;
+}
+.date-option:hover {
+    border-color: #00264d;
+    background: #eef2f7;
+    transform: translateY(-2px);
+}
+.date-option.selected {
+    border-color: #00264d;
+    background: #00264d;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0,38,77,.25);
+}
+.date-option .date-day {
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    opacity: .75;
+}
+.date-option .date-num {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.date-option .date-month {
+    font-size: .68rem;
+    opacity: .75;
 }

@@ -459,62 +459,128 @@ const TabModule = {
     }
 };
 
-/* ── Booking: dynamic slot loading ─────────────────────────── */
+/* ── Booking: two-step dynamic loading (dates → slots) ─────── */
 const BookingModule = {
     init() {
         const staffSelect = document.getElementById('staff_id');
-        const dateInput   = document.getElementById('slot_date');
+        const dateGroup   = document.getElementById('dateGroup');
+        const dateSection = document.getElementById('dateSection');
         const slotSection = document.getElementById('slotSection');
-        if (!staffSelect || !dateInput || !slotSection) return;
+        if (!staffSelect) return;
 
-        const load = () => {
-            const staffId = staffSelect.value;
-            const date    = dateInput.value;
-            if (!staffId || !date) return;
+        // Staff change → load available dates
+        staffSelect.addEventListener('change', () => BookingModule.loadDates());
 
-            slotSection.innerHTML = '<p class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading available slots...</p>';
+        // Wire any PHP-pre-rendered date buttons (on page load with GET params)
+        BookingModule.wireDateButtons();
+    },
 
-            fetch(`booking.php?api=slots&staff_id=${encodeURIComponent(staffId)}&date=${encodeURIComponent(date)}`)
-                .then(r => r.json())
-                .then(slots => {
-                    if (!slots.length) {
-                        slotSection.innerHTML = '<div class="empty-state"><i class="fa fa-calendar-times"></i><h4>No Available Slots</h4><p>No slots are available for this staff member on the selected date. Please choose a different date.</p></div>';
-                        return;
-                    }
-                    let html = '<div class="slot-grid">';
-                    slots.forEach(s => {
-                        const time = new Date('1970-01-01T' + s.slot_time)
-                            .toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                        html += `
-                        <label class="slot-option" data-slot="${s.id}">
-                            <input type="radio" name="slot_id" value="${s.id}" required>
-                            <div class="slot-time">${time}</div>
-                            <div class="slot-status"><i class="fa fa-check-circle"></i> Available</div>
-                        </label>`;
-                    });
-                    html += '</div>';
-                    slotSection.innerHTML = html;
+    loadDates() {
+        const staffSelect = document.getElementById('staff_id');
+        const dateGroup   = document.getElementById('dateGroup');
+        const dateSection = document.getElementById('dateSection');
+        const slotSection = document.getElementById('slotSection');
+        const staffId     = staffSelect.value;
 
-                    // Style selected slot
-                    slotSection.querySelectorAll('.slot-option').forEach(opt => {
-                        opt.addEventListener('click', () => {
-                            slotSection.querySelectorAll('.slot-option').forEach(o => o.classList.remove('selected'));
-                            opt.classList.add('selected');
-                            opt.querySelector('input').checked = true;
-                        });
-                    });
-                })
-                .catch(() => {
-                    slotSection.innerHTML = '<p class="form-error"><i class="fa fa-exclamation-circle"></i> Failed to load slots. Please try again.</p>';
+        if (!staffId) {
+            if (dateGroup)   dateGroup.style.display = 'none';
+            if (slotSection) slotSection.innerHTML   = '';
+            return;
+        }
+
+        dateGroup.style.display  = '';
+        dateSection.innerHTML    = '<p class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading available dates...</p>';
+        if (slotSection) slotSection.innerHTML = '';
+
+        fetch(`booking.php?api=dates&staff_id=${encodeURIComponent(staffId)}`)
+            .then(r => r.json())
+            .then(dates => {
+                if (!dates.length) {
+                    dateSection.innerHTML = '<div class="empty-state" style="padding:1rem 0;"><i class="fa fa-calendar-times"></i><p>No available dates for this staff member right now.</p></div>';
+                    return;
+                }
+                BookingModule.renderDates(dates, null);
+            })
+            .catch(() => {
+                dateSection.innerHTML = '<p class="form-error"><i class="fa fa-exclamation-circle"></i> Failed to load dates. Please try again.</p>';
+            });
+    },
+
+    renderDates(dates, selectedDate) {
+        const dateSection = document.getElementById('dateSection');
+        let html = '<div class="date-grid">';
+        dates.forEach(d => {
+            const dt      = new Date(d + 'T00:00:00');
+            const dayName = dt.toLocaleDateString('en-US', { weekday: 'short' });
+            const dayNum  = dt.getDate();
+            const month   = dt.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+            html += `<button type="button" class="date-option${d === selectedDate ? ' selected' : ''}" data-date="${d}">
+                        <div class="date-day">${dayName}</div>
+                        <div class="date-num">${dayNum}</div>
+                        <div class="date-month">${month}</div>
+                     </button>`;
+        });
+        html += '</div>';
+        dateSection.innerHTML = html;
+        BookingModule.wireDateButtons();
+        if (selectedDate) BookingModule.loadSlots(document.getElementById('staff_id').value, selectedDate);
+    },
+
+    wireDateButtons() {
+        const dateSection = document.getElementById('dateSection');
+        const slotSection = document.getElementById('slotSection');
+        if (!dateSection) return;
+        dateSection.querySelectorAll('.date-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                dateSection.querySelectorAll('.date-option').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                const staffId = document.getElementById('staff_id').value;
+                BookingModule.loadSlots(staffId, btn.dataset.date);
+            });
+        });
+        // If a date is already selected on page load (PHP pre-render), load its slots
+        const preSelected = dateSection.querySelector('.date-option.selected');
+        if (preSelected && slotSection && !slotSection.querySelector('.slot-option')) {
+            const staffId = document.getElementById('staff_id').value;
+            BookingModule.loadSlots(staffId, preSelected.dataset.date);
+        }
+    },
+
+    loadSlots(staffId, date) {
+        const slotSection = document.getElementById('slotSection');
+        if (!slotSection || !staffId || !date) return;
+        slotSection.innerHTML = '<p class="text-muted"><i class="fa fa-spinner fa-spin"></i> Loading available slots...</p>';
+
+        fetch(`booking.php?api=slots&staff_id=${encodeURIComponent(staffId)}&date=${encodeURIComponent(date)}`)
+            .then(r => r.json())
+            .then(slots => {
+                if (!slots.length) {
+                    slotSection.innerHTML = '<div class="empty-state"><i class="fa fa-calendar-times"></i><h4>No Available Slots</h4><p>No open slots on this date. Select a different date.</p></div>';
+                    return;
+                }
+                let html = '<div class="slot-grid">';
+                slots.forEach(s => {
+                    const time = new Date('1970-01-01T' + s.slot_time)
+                        .toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    html += `<label class="slot-option" data-slot="${s.id}">
+                                <input type="radio" name="slot_id" value="${s.id}" required>
+                                <div class="slot-time">${time}</div>
+                                <div class="slot-status"><i class="fa fa-check-circle"></i> Available</div>
+                             </label>`;
                 });
-        };
-
-        staffSelect.addEventListener('change', load);
-        dateInput.addEventListener('change', load);
-
-        // Set min date to today
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.setAttribute('min', today);
+                html += '</div>';
+                slotSection.innerHTML = html;
+                slotSection.querySelectorAll('.slot-option').forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        slotSection.querySelectorAll('.slot-option').forEach(o => o.classList.remove('selected'));
+                        opt.classList.add('selected');
+                        opt.querySelector('input').checked = true;
+                    });
+                });
+            })
+            .catch(() => {
+                slotSection.innerHTML = '<p class="form-error"><i class="fa fa-exclamation-circle"></i> Failed to load slots. Please try again.</p>';
+            });
     }
 };
 

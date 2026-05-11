@@ -5,6 +5,14 @@ require_once 'includes/functions.php';
 
 requireLogin();
 
+/* ── JSON API: return available dates for a staff member ─── */
+if (isset($_GET['api']) && $_GET['api'] === 'dates') {
+    header('Content-Type: application/json');
+    $sid = filter_input(INPUT_GET, 'staff_id', FILTER_VALIDATE_INT);
+    if (!$sid) { echo json_encode([]); exit(); }
+    echo json_encode(getAvailableDates($pdo, $sid)); exit();
+}
+
 /* ── JSON API: return available slots (called by JS fetch) ── */
 if (isset($_GET['api']) && $_GET['api'] === 'slots') {
     header('Content-Type: application/json');
@@ -41,11 +49,11 @@ $lecturers = array_values(array_filter($allStaff, fn($s) => $s['role'] === 'lect
 $advisors  = array_values(array_filter($allStaff, fn($s) => $s['role'] === 'advisor'));
 $services  = array_values(array_filter($allStaff, fn($s) => $s['role'] === 'service'));
 
-$selStaff = filter_input(INPUT_GET, 'staff_id', FILTER_VALIDATE_INT) ?: null;
-$selDate  = preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['date'] ?? '') ? $_GET['date'] : '';
-
-$preSlots = ($selStaff && $selDate) ? getAvailableSlots($pdo, $selStaff, $selDate) : [];
-$staffObj = $selStaff ? getStaffById($pdo, $selStaff) : null;
+$selStaff   = filter_input(INPUT_GET, 'staff_id', FILTER_VALIDATE_INT) ?: null;
+$selDate    = preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['date'] ?? '') ? $_GET['date'] : '';
+$availDates = $selStaff ? getAvailableDates($pdo, $selStaff) : [];
+$preSlots   = ($selStaff && $selDate) ? getAvailableSlots($pdo, $selStaff, $selDate) : [];
+$staffObj   = $selStaff ? getStaffById($pdo, $selStaff) : null;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -139,58 +147,74 @@ $staffObj = $selStaff ? getStaffById($pdo, $selStaff) : null;
         </div>
     </div>
 
-    <!-- ══ STEP 1 & 2: Select staff + date (GET form) ══ -->
+    <!-- ══ STEP 1 & 2: Select staff → dates load automatically ══ -->
     <div class="card" style="margin-bottom:1.5rem;">
         <div class="card-header">
             <h3><i class="fa fa-search"></i> Find Available Slots</h3>
         </div>
         <div class="card-body">
-            <form method="GET" action="booking.php">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label" for="staff_id">
-                            Staff / Service Provider <span class="required">*</span>
-                        </label>
-                        <select name="staff_id" id="staff_id" class="form-control" required>
-                            <option value="">— Choose a person or service —</option>
-                            <optgroup label="Lecturers">
-                                <?php foreach ($lecturers as $s): ?>
-                                    <option value="<?= $s['id'] ?>" <?= $selStaff == $s['id'] ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($s['name']) ?> &mdash; <?= htmlspecialchars($s['department']) ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </optgroup>
-                            <optgroup label="Academic Advisors">
-                                <?php foreach ($advisors as $s): ?>
-                                    <option value="<?= $s['id'] ?>" <?= $selStaff == $s['id'] ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($s['name']) ?> &mdash; <?= htmlspecialchars($s['department']) ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </optgroup>
-                            <optgroup label="Campus Services">
-                                <?php foreach ($services as $s): ?>
-                                    <option value="<?= $s['id'] ?>" <?= $selStaff == $s['id'] ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($s['name']) ?> &mdash; <?= htmlspecialchars($s['department']) ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </optgroup>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="slot_date">
-                            Date <span class="required">*</span>
-                        </label>
-                        <input type="date" id="slot_date" name="date" class="form-control"
-                               value="<?= htmlspecialchars($selDate) ?>"
-                               min="<?= date('Y-m-d') ?>"
-                               max="<?= date('Y-m-d', strtotime('+3 months')) ?>">
-                        <div class="form-hint">You can book up to 3 months in advance.</div>
-                    </div>
+
+            <!-- Step 1: Choose Staff -->
+            <div class="form-group">
+                <label class="form-label" for="staff_id">
+                    Staff / Service Provider <span class="required">*</span>
+                </label>
+                <select id="staff_id" class="form-control">
+                    <option value="">— Choose a person or service —</option>
+                    <optgroup label="Lecturers">
+                        <?php foreach ($lecturers as $s): ?>
+                            <option value="<?= $s['id'] ?>" <?= $selStaff == $s['id'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($s['name']) ?> &mdash; <?= htmlspecialchars($s['department']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </optgroup>
+                    <optgroup label="Academic Advisors">
+                        <?php foreach ($advisors as $s): ?>
+                            <option value="<?= $s['id'] ?>" <?= $selStaff == $s['id'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($s['name']) ?> &mdash; <?= htmlspecialchars($s['department']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </optgroup>
+                    <optgroup label="Campus Services">
+                        <?php foreach ($services as $s): ?>
+                            <option value="<?= $s['id'] ?>" <?= $selStaff == $s['id'] ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($s['name']) ?> &mdash; <?= htmlspecialchars($s['department']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </optgroup>
+                </select>
+                <div class="form-hint"><i class="fa fa-info-circle"></i> Available dates will appear automatically after selecting a staff member.</div>
+            </div>
+
+            <!-- Step 2: Available Dates (shown after staff is chosen) -->
+            <div id="dateGroup" style="<?= $selStaff ? '' : 'display:none;' ?> margin-top:1.25rem;">
+                <label class="form-label">
+                    <i class="fa fa-calendar-alt"></i> Choose an Available Date <span class="required">*</span>
+                </label>
+                <div id="dateSection">
+                    <?php if ($availDates): ?>
+                        <div class="date-grid">
+                            <?php foreach ($availDates as $d):
+                                $ts  = strtotime($d);
+                            ?>
+                                <button type="button"
+                                        class="date-option <?= ($d === $selDate) ? 'selected' : '' ?>"
+                                        data-date="<?= $d ?>">
+                                    <div class="date-day"><?= date('D', $ts) ?></div>
+                                    <div class="date-num"><?= date('j', $ts) ?></div>
+                                    <div class="date-month"><?= date('M Y', $ts) ?></div>
+                                </button>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php elseif ($selStaff): ?>
+                        <div class="empty-state" style="padding:1rem 0;">
+                            <i class="fa fa-calendar-times"></i>
+                            <p>No available dates for this staff member right now.</p>
+                        </div>
+                    <?php endif; ?>
                 </div>
-                <button type="submit" class="btn btn-accent">
-                    <i class="fa fa-search"></i> Find Available Slots
-                </button>
-            </form>
+            </div>
+
         </div>
     </div>
 
@@ -295,15 +319,5 @@ $staffObj = $selStaff ? getStaffById($pdo, $selStaff) : null;
 </div>
 
 <script src="assets/js/script.js"></script>
-<script>
-    /* Highlight selected slot */
-    document.querySelectorAll('.slot-option').forEach(opt => {
-        opt.addEventListener('click', () => {
-            document.querySelectorAll('.slot-option').forEach(o => o.classList.remove('selected'));
-            opt.classList.add('selected');
-            opt.querySelector('input').checked = true;
-        });
-    });
-</script>
 </body>
 </html>
